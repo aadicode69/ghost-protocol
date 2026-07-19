@@ -1,0 +1,343 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --white: #ffffff;
+  --muted: #a0a0a0;
+  --green: #00ff66;
+  --green-dim: #1f6b3a;
+  --red: #ff4d4d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.app-shell {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--green-dim);
+  padding-bottom: 14px;
+}
+
+.brand {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--green);
+}
+
+.replay-game-btn {
+  font-size: 0.75rem;
+}
+
+/* Intro */
+.intro-screen {
+  text-align: center;
+  padding-top: 110px;
+}
+
+.intro-screen h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+
+.intro-screen p {
+  max-width: 480px;
+  margin: 22px auto 32px;
+  line-height: 1.7;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+button {
+  font-family: "JetBrains Mono", monospace;
+  cursor: pointer;
+  background: var(--panel);
+  border: 1px solid var(--green);
+  color: var(--white);
+  padding: 11px 22px;
+  letter-spacing: 0.03em;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--green);
+  color: #000;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.start-btn {
+  font-size: 1rem;
+  padding: 14px 34px;
+}
+
+/* Stage header */
+.stage-header {
+  border: 1px solid var(--green);
+  padding: 20px 24px;
+  margin-bottom: 22px;
+}
+
+.stage-count {
+  color: var(--green);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.stage-header h2 {
+  margin: 8px 0 6px;
+  color: var(--white);
+}
+
+.stage-story {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Puzzle panel */
+.puzzle {
+  border: 1px solid var(--green);
+  padding: 26px;
+  margin-bottom: 20px;
+}
+
+.puzzle-hint {
+  color: var(--muted);
+  margin-top: 0;
+  font-size: 0.85rem;
+}
+
+/* Sequence lock */
+.watch-prompt {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.node {
+  height: 64px;
+  font-size: 0.85rem;
+}
+
+.node.active {
+  background: var(--green);
+  color: #000;
+  box-shadow: 0 0 16px rgba(0, 255, 102, 0.6);
+}
+
+.node.error {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.rewatch-btn {
+  display: block;
+  margin: 14px auto 0;
+  font-size: 0.75rem;
+}
+
+/* Riddle */
+.riddle-text {
+  line-height: 1.7;
+  color: var(--white);
+  font-size: 0.92rem;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.option-btn {
+  text-align: left;
+}
+
+.option-btn.error {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.option-btn.good {
+  background: var(--green);
+  color: #000;
+}
+
+/* Anagram / Cipher shared */
+.scrambled-word {
+  font-size: 1.7rem;
+  letter-spacing: 0.35em;
+  color: var(--green);
+  text-align: center;
+  margin: 22px 0;
+}
+
+.answer-form {
+  display: flex;
+  gap: 10px;
+}
+
+.answer-form input {
+  flex: 1;
+  background: var(--panel);
+  border: 1px solid var(--green);
+  color: var(--white);
+  padding: 11px 14px;
+  letter-spacing: 0.08em;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.answer-form input:focus {
+  outline: none;
+  background: #111;
+}
+
+.answer-form.shake {
+  animation: shake 0.35s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.puzzle-feedback {
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+.puzzle-feedback.good { color: var(--green); }
+.puzzle-feedback.bad { color: var(--red); }
+
+.stage-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* Fragment flash overlay */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.flash-box {
+  background: var(--panel);
+  border: 1px solid var(--green);
+  padding: 32px 48px;
+  text-align: center;
+  box-shadow: 0 0 24px rgba(0, 255, 102, 0.35);
+}
+
+.flash-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.flash-text {
+  font-size: 1.5rem;
+  color: var(--green);
+  letter-spacing: 0.12em;
+}
+
+/* Master vault */
+.master-vault {
+  border: 1px solid var(--green-dim);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.master-vault h3 {
+  color: var(--green);
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  margin-top: 0;
+}
+
+.slot-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 20px;
+  flex-wrap: wrap;
+}
+
+.slot {
+  min-width: 72px;
+  padding: 10px 12px;
+  border: 1px dashed var(--green-dim);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.slot.filled {
+  border-style: solid;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.vault-result {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid;
+}
+
+.vault-result.success {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.vault-result.success .assembled {
+  font-size: 1.2rem;
+  margin-top: 8px;
+  letter-spacing: 0.12em;
+}
+
+.vault-result.fail {
+  border-color: var(--red);
+  color: var(--red);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
